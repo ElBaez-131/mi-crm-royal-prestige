@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Mi CRM Royal Prestige</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f4f7;color:#172033}
+header{background:#101827;color:white;padding:22px 18px}
+header h2{margin:0 0 6px}
+header p{margin:0;color:#b8c2d1;font-size:13px}
+nav{display:flex;overflow-x:auto;background:#fff;padding:10px;gap:7px;position:sticky;top:0;z-index:2}
+nav button{border:0;padding:11px 13px;border-radius:9px;background:#edf0f4;white-space:nowrap}
+nav button.active{background:#172b4d;color:white}
+main{padding:15px;max-width:750px;margin:auto}
+.card{background:white;padding:17px;border-radius:13px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+h3{margin-top:0}
+input,select,textarea{width:100%;padding:13px;margin:6px 0 13px;border:1px solid #d5dbe4;border-radius:8px;font-size:16px;background:white}
+label{font-size:13px;font-weight:bold}
+.primary{background:#172b4d;color:white;border:0;padding:13px;border-radius:9px;width:100%;font-size:15px}
+.delete{background:#fff0f0;color:#b42318;border:0;padding:9px;border-radius:7px}
+.metric{font-size:25px;font-weight:bold;color:#172b4d}
+.small{font-size:12px;color:#697386}
+.item{border-top:1px solid #eee;padding:13px 0}
+.item strong{display:block;margin-bottom:5px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h2>ROYAL PRESTIGE</h2>
+<p>Mi CRM | Panel de control comercial</p>
+</header>
+
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<script>
+const modules={
+Inicio:[],
+Prospectos:["Nombre","Teléfono","Origen","Notas"],
+Contactos:["Nombre","Teléfono","Prospecto","Notas"],
+Citas:["Cliente","Fecha","Hora","Dirección","Estado"],
+Experiencias:["Cliente","Fecha","Resultado","Notas"],
+Ventas:["Cliente","Fecha","Importe","Comisión %","Estado"],
+Clientes:["Nombre","Teléfono","Fecha de compra","Importe","Notas"],
+Seguimiento:["Cliente","Fecha","Próxima acción","Estado","Notas"],
+Configuración:["Comisión predeterminada %"]
+};
+
+let data=JSON.parse(localStorage.getItem("royalCRM")||"{}");
+Object.keys(modules).forEach(k=>{if(!data[k])data[k]=[]});
+
+let current="Inicio";
+function save(){localStorage.setItem("royalCRM",JSON.stringify(data))}
+function money(n){return Number(n||0).toLocaleString("es-MX",{style:"currency",currency:"MXN"})}
+
+function navigate(name){
+current=name;
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.textContent===name));
+render();
+}
+
+function setup(){
+document.getElementById("nav").innerHTML=Object.keys(modules).map(n=>
+`<button onclick="navigate('${n}')">${n}</button>`).join("");
+navigate("Inicio");
+}
+function render(){
+let app=document.getElementById("app");
+if(current==="Inicio"){
+let sales=data.Ventas.reduce((s,v)=>s+Number(v.Importe||0),0);
+let commission=data.Ventas.reduce((s,v)=>s+Number(v.Importe||0)*Number(v["Comisión %"]||0)/100,0);
+app.innerHTML=`
+<div class="card"><h3>Bienvenido a tu CRM</h3><p>Administra tus actividades y desarrolla tu negocio.</p></div>
+<div class="card"><div class="small">Prospectos registrados</div><div class="metric">${data.Prospectos.length}</div></div>
+<div class="card"><div class="small">Citas registradas</div><div class="metric">${data.Citas.length}</div></div>
+<div class="card"><div class="small">Ventas acumuladas</div><div class="metric">${money(sales)}</div></div>
+<div class="card"><div class="small">Comisiones calculadas</div><div class="metric">${money(commission)}</div></div>
+<div class="card"><h3>Tu actividad</h3><p>Clientes: ${data.Clientes.length}</p><p>Experiencias: ${data.Experiencias.length}</p><p>Seguimientos: ${data.Seguimiento.length}</p></div>`;
+return;
+}
+let fields=modules[current];
+let html=`<div class="card"><h3>${current}</h3><form id="recordForm">`;
+fields.forEach(f=>{
+let type=["Fecha","Próxima acción","Fecha de compra"].includes(f)?"date":
+["Importe","Comisión predeterminada %","Comisión %"].includes(f)?"number":
+f==="Notas"?"textarea":"text";
+html+=`<label>${f}</label>`;
+if(f==="Estado"&&current==="Ventas"){
+html+=`<select name="${f}"><option>Pendiente</option><option>Completada</option><option>Cancelada</option></select>`;
+}else if(f==="Estado"&&current==="Citas"){
+html+=`<select name="${f}"><option>Agendada</option><option>Realizada</option><option>Cancelada</option></select>`;
+}else if(f==="Estado"&&current==="Seguimiento"){
+html+=`<select name="${f}"><option>Pendiente</option><option>Completado</option><option>No respondió</option></select>`;
+}else if(type==="textarea"){
+html+=`<textarea name="${f}" rows="3"></textarea>`;
+}else{
+html+=`<input name="${f}" type="${type}" ${type==="number"?'step="0.01"':''} ${f.includes("Comisión")?'placeholder="Ej. 35"':''}>`;
+}
+});
+html+=`<button class="primary" type="submit">Guardar registro</button></form></div>`;
+html+=`<div class="card"><h3>Registros guardados (${data[current].length})</h3>`;
+data[current].slice().reverse().forEach((r,i)=>{
+html+=`<div class="item"><strong>${r.Nombre||r.Cliente||r.Fecha||"Registro"}</strong>`;
+Object.entries(r).forEach(([k,v])=>{if(v)html+=`<div class="small">${k}: ${v}</div>`});
+html+=`<button class="delete" onclick="removeRecord(${data[current].length-1-i})">Eliminar</button></div>`;
+});
+html+="</div>";
+app.innerHTML=html;
+document.getElementById("recordForm").onsubmit=e=>{
+e.preventDefault();
+let obj=Object.fromEntries(new FormData(e.target).entries());
+if(current==="Ventas"&&!obj["Comisión %"])obj["Comisión %"]=localStorage.getItem("royalComision")||"0";
+if(current==="Configuración"){
+localStorage.setItem("royalComision",obj["Comisión predeterminada %"]);
+}
+data[current].push(obj);
+save();render();
+};
+}
+function removeRecord(i){
+if(confirm("¿Deseas eliminar este registro?")){
+data[current].splice(i,1);save();render();
+}
+}
+setup();
+</script>
+</body>
+</html>
