@@ -1,121 +1,505 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>Mi CRM Royal Prestige</title>
 <style>
-:root{--navy:#101827;--navy2:#172b4d;--gold:#c9a84c;--bg:#f3f5f8;--ink:#182230;--muted:#687386;--line:#e4e8ef;--white:#fff;--red:#b42318;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
-header{background:var(--navy);color:white;padding:18px 16px 15px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
-.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:20px}
-h1{font-size:18px;margin:0}header p{margin:4px 0 0;color:#b8c5d7;font-size:12px}
-nav{display:flex;gap:8px;overflow:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:75px;z-index:4}
-nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 13px;background:#edf0f5;color:#344054;font-weight:650;font-size:13px}
-nav button.active{background:var(--navy2);color:#fff}
-main{max-width:850px;margin:auto;padding:16px 13px 45px}
-h2{font-size:21px;margin:5px 0 4px}.sub{font-size:13px;color:var(--muted);margin:0 0 15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric,.panel,.record{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}
-.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:24px;margin-top:6px;color:var(--navy)}
-.panel{margin-top:12px}.panel h3{margin:0 0 12px;font-size:16px}
-button{cursor:pointer}.primary{background:var(--navy2);color:white;border:0;border-radius:10px;padding:12px 15px;font-weight:700}.gold{background:var(--gold);color:#171717}.secondary{background:#edf0f5;color:#263445;border:0;border-radius:10px;padding:10px 13px;font-weight:650}.danger{background:#fff0ef;color:var(--red);border:0;border-radius:9px;padding:8px 10px}
+:root{--navy:#101827;--blue:#203b63;--gold:#c9a84c;--bg:#f3f5f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#182230}
+header{background:var(--navy);color:white;padding:18px}
+header h1{margin:0;font-size:20px}
+header p{color:#c9a84c;margin:6px 0 0;font-size:12px}
+nav{display:flex;overflow-x:auto;background:white;padding:10px;gap:7px;position:sticky;top:0}
+nav button{border:0;border-radius:20px;padding:10px 13px;white-space:nowrap;background:#edf0f5}
+nav button.active{background:var(--blue);color:white}
+main{padding:15px;max-width:850px;margin:auto}
+h2{font-size:21px}
+.panel,.metric,.record{background:white;border:1px solid #e2e6ed;border-radius:12px;padding:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric small{color:#687386}
+.metric strong{display:block;font-size:23px;margin-top:7px}
+button{cursor:pointer}
+.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:12px;font-weight:bold}
+.secondary{background:#edf0f5;border:0;border-radius:9px;padding:10px}
+.danger{background:#fff0ef;color:#b42318;border:0;border-radius:8px;padding:9px}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cfd6e1;border-radius:8px;font-size:15px;background:white}
+textarea{min-height:70px}
+form{display:grid;gap:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.records{display:grid;gap:9px}.record{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.record b{display:block;font-size:14px}.record small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}.record .right{text-align:right;min-width:68px}
-form{display:grid;gap:11px}label{display:block;font-size:12px;font-weight:700;color:#39465a;margin-bottom:5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cfd6e1;border-radius:9px;background:#fff;color:#182230;font:inherit;font-size:15px}textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.empty{padding:22px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd3df;border-radius:12px;font-size:13px}
-.tag{display:inline-block;border-radius:20px;background:#eef2f7;color:#344054;padding:4px 8px;font-size:11px;font-weight:700}.muted{color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.modal{position:fixed;inset:0;background:#10182799;z-index:10;display:flex;align-items:flex-end;justify-content:center}.sheet{background:#f7f8fa;width:100%;max-width:650px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 15px calc(22px + env(safe-area-inset-bottom))}
-.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sheet-head h3{margin:0}.close{border:0;background:#e8ebf0;border-radius:50%;width:34px;height:34px;font-size:19px}
-footer{text-align:center;color:#8791a1;font-size:11px;padding:22px 8px}
-hr{border:0;border-top:1px solid var(--line);margin:12px 0}
-@media(min-width:650px){.modal{align-items:center;padding:20px}.sheet{border-radius:18px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.record{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.record small{display:block;color:#687386;margin-top:5px}
+.tag{background:#edf0f5;padding:5px 8px;border-radius:15px;font-size:11px}
+.empty{text-align:center;padding:20px;color:#687386}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#f7f8fa;width:100%;max-width:650px;max-height:92vh;overflow:auto;padding:18px;border-radius:18px 18px 0 0}
+.sheethead{display:flex;justify-content:space-between;align-items:center}
+footer{text-align:center;color:#8993a2;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark">RP</div><div><h1>Mi CRM Royal Prestige</h1><p>Organiza tus clientes, citas y ventas</p></div></div></header>
+
+<header>
+<h1>♛ Mi CRM Royal Prestige</h1>
+<p>Control comercial y seguimiento de clientes</p>
+</header>
+
 <nav id="nav"></nav>
 <main id="app"></main>
-<footer>CRM personal · Los datos se guardan en este navegador de tu iPhone.</footer>
-<div id="modal" class="modal hidden"><div class="sheet"><div class="sheet-head"><h3 id="formTitle">Nuevo registro</h3><button class="close" onclick="closeForm()">×</button></div><div id="formBody"></div></div></div>
+<footer>CRM personal · Royal Prestige</footer>
+
+<div id="modal" class="modal hidden">
+<div class="sheet">
+<div class="sheethead">
+<h3 id="formTitle">Nuevo registro</h3>
+<button class="secondary" onclick="closeForm()">✕</button>
+</div>
+<div id="formBody"></div>
+</div>
+</div>
+
 <script>
-const KEY='rp_crm_v1';
+const KEY="rp_crm_seguimiento_v2";
+
 const modules=[
- ['inicio','Inicio','Panel principal'],
- ['prospectos','Prospectos','Personas por contactar'],
- ['contactos','Contactos','Personas contactadas'],
- ['citas','Citas','Visitas agendadas'],
- ['experiencias','Experiencias','Demostraciones realizadas'],
- ['clientes','Clientes','Clientes y seguimiento'],
- ['ventas','Ventas','Compras y formas de pago'],
- ['comisiones','Comisiones','Registro manual de comisiones'],
- ['referidos','Referidos','Recomendaciones de clientes'],
- ['regalos','Regalos','Control de regalos'],
- ['configuracion','Configuración','Respaldo y preferencias']
+["inicio","Inicio"],
+["prospectos","Prospectos"],
+["contactos","Contactos"],
+["citas","Citas"],
+["experiencias","Experiencias"],
+["clientes","Clientes"],
+["ventas","Ventas"],
+["seguimiento","Seguimiento"],
+["comisiones","Comisiones"],
+["referidos","Referidos"],
+["regalos","Regalos"],
+["configuracion","Configuración"]
 ];
-let db=load(), current='inicio', editing=null;
-function blank(){return {items:{prospectos:[],contactos:[],citas:[],experiencias:[],clientes:[],ventas:[],comisiones:[],referidos:[],regalos:[]},config:{commissionRate:'',currency:'MXN'}}}
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&x.items?x:blank()}catch(e){return blank()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(v){let n=Number(v||0);return n.toLocaleString('es-MX',{style:'currency',currency:'MXN'})}
-function nav(){document.getElementById('nav').innerHTML=modules.map(m=>`<button class="${current===m[0]?'active':''}" onclick="go('${m[0]}')">${m[1]}</button>`).join('')}
-function go(id){current=id;nav();render()}
-function render(){nav();let el=document.getElementById('app');if(current==='inicio')return dashboard(el);if(current==='configuracion')return settings(el);let m=modules.find(x=>x[0]===current);el.innerHTML=`<div class="section-head"><div><h2>${m[1]}</h2><p class="sub">${m[2]}</p></div><button class="primary" onclick="openForm()">＋ Agregar</button></div><div id="records" class="records"></div>`;listRecords()}
-function dashboard(el){
- const count=k=>db.items[k].length, total=db.items.ventas.reduce((a,x)=>a+Number(x.total||0),0);
- const pend=db.items.comisiones.filter(x=>x.status!=='Cobrada').reduce((a,x)=>a+Number(x.amount||0),0);
- el.innerHTML=`<h2>Panel principal</h2><p class="sub">Resumen de tu actividad comercial</p>
- <div class="grid">
- <div class="metric"><small>Prospectos</small><strong>${count('prospectos')}</strong></div>
- <div class="metric"><small>Citas</small><strong>${count('citas')}</strong></div>
- <div class="metric"><small>Clientes</small><strong>${count('clientes')}</strong></div>
- <div class="metric"><small>Ventas registradas</small><strong>${count('ventas')}</strong></div>
- <div class="metric"><small>Importe de ventas</small><strong style="font-size:19px">${money(total)}</strong></div>
- <div class="metric"><small>Comisiones por cobrar*</small><strong style="font-size:19px">${money(pend)}</strong></div>
- </div>
- <div class="panel"><h3>Accesos rápidos</h3><div class="actions"><button class="primary" onclick="go('prospectos')">＋ Prospecto</button><button class="secondary" onclick="go('citas')">＋ Cita</button><button class="secondary" onclick="go('ventas')">＋ Venta</button></div><small class="muted">*La comisión se captura manualmente; el CRM no la calcula.</small></div>
- <div class="panel"><h3>Actividad reciente</h3><div class="records">${recent()}</div></div>`;
+
+function emptyDB(){
+return {
+items:{
+prospectos:[],contactos:[],citas:[],experiencias:[],
+clientes:[],ventas:[],seguimiento:[],
+comisiones:[],referidos:[],regalos:[]
+},
+config:{commissionRate:""}
+};
 }
-function recent(){let all=[];for(let k of Object.keys(db.items))for(let x of db.items[k])all.push({...x,_module:k});all.sort((a,b)=>(b.date||'').localeCompare(a.date||''));return all.slice(0,5).map(x=>`<div class="record"><div><b>${esc(x.name||x.title||'Registro')}</b><small>${modules.find(m=>m[0]===x._module)?.[1]||''} · ${esc(x.date||'Sin fecha')}</small></div><span class="tag">${esc(x.status||'Registrado')}</span></div>`).join('')||'<div class="empty">Todavía no hay registros. Agrega tu primer prospecto.</div>'}
-function listRecords(){let arr=db.items[current],box=document.getElementById('records');if(!arr.length){box.innerHTML='<div class="empty">Aún no hay registros en esta sección.</div>';return}
- box.innerHTML=arr.map((x,i)=>{let title=x.name||x.title||'Registro';let details=[x.date,x.phone,x.status,x.total?money(x.total):'',x.amount?money(x.amount):'',x.method].filter(Boolean).join(' · ');return `<div class="record"><div><b>${esc(title)}</b><small>${esc(details||x.notes||'Sin detalles')}</small>${x.notes?`<small>${esc(x.notes)}</small>`:''}</div><div class="right"><button class="secondary" onclick="openForm(${i})">Editar</button><br><button class="danger" style="margin-top:6px" onclick="removeItem(${i})">Eliminar</button></div></div>`}).join('')}
-function fieldsFor(k,x={}){
- const common=(name,label,type='text',placeholder='')=>`<div><label>${label}</label><input name="${name}" type="${type}" value="${esc(x[name]||'')}" placeholder="${placeholder}"></div>`;
- const select=(name,label,opts)=>`<div><label>${label}</label><select name="${name}">${opts.map(o=>`<option ${x[name]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;
- const area=`<div><label>Notas</label><textarea name="notes" placeholder="Detalles importantes...">${esc(x.notes||'')}</textarea></div>`;
- let f='';
- if(['prospectos','contactos','clientes','referidos'].includes(k)){
-  f+=common('name','Nombre completo')+`<div class="two">${common('phone','Teléfono','tel')}${common('date','Fecha','date')}</div>`;
-  if(k==='referidos')f+=common('source','Referido por');
-  if(k==='clientes')f+=select('status','Seguimiento',['Por contactar','Pendiente','En seguimiento','Mantenimiento','Concluido']);
-  if(k==='prospectos')f+=select('status','Estatus',['Nuevo','Por contactar','Contactado','Cita agendada','No interesado']);
-  if(k==='contactos')f+=select('status','Resultado',['Contestó','No contestó','Recibirá visita','Cita agendada','Pendiente']);
- } else if(k==='citas'){
-  f+=common('name','Nombre del prospecto o cliente')+`<div class="two">${common('date','Fecha de cita','date')}${common('time','Hora','time')}</div>`+common('phone','Teléfono','tel')+common('address','Dirección')+select('status','Estatus',['Agendada','Confirmada','Realizada','Reprogramar','Cancelada']);
- } else if(k==='experiencias'){
-  f+=common('name','Nombre del cliente')+`<div class="two">${common('date','Fecha','date')}${common('product','Producto presentado')}</div>`+select('status','Resultado',['Interesado','Seguimiento','Venta','Sin interés']);
- } else if(k==='ventas'){
-  f+=common('name','Cliente')+`<div class="two">${common('date','Fecha de venta','date')}${common('total','Total de compra','number')}</div>`+common('products','Productos o paquete')+`<hr><b>Formas de pago (captura el importe de cada una)</b><div class="two">${common('cash','Efectivo','number')}${common('card','Tarjeta','number')}</div><div class="two">${common('transfer','Transferencia','number')}${common('msi','Meses sin intereses','number')}</div><div class="two">${common('interest','Meses con intereses','number')}${common('months','Número de meses','number')}</div>`+common('notes','Referencia / observaciones');
- } else if(k==='comisiones'){
-  f+=common('name','Cliente o referencia de venta')+`<div class="two">${common('date','Fecha','date')}${common('amount','Importe de comisión','number')}</div>`+select('status','Estatus',['Pendiente','Parcialmente cobrada','Cobrada'])+`<div class="two">${common('paid','Importe cobrado','number')}${common('due','Fecha estimada de pago','date')}</div>`+area;
- } else if(k==='regalos'){
-  f+=common('name','Cliente / venta relacionada')+`<div class="two">${common('date','Fecha','date')}${common('gift','Regalo entregado')}</div>`+`<div class="two">${common('value','Valor del regalo','number')}${select('status','Estatus',['Pendiente','Entregado'])}</div>`+area;
- }
- return f+((!['comisiones','regalos'].includes(k))?area:'');
+
+function loadDB(){
+try{
+let d=JSON.parse(localStorage.getItem(KEY));
+return d&&d.items?d:emptyDB();
+}catch(e){return emptyDB()}
 }
-function openForm(index=null){editing=index;let x=index===null?{}:db.items[current][index];document.getElementById('formTitle').textContent=(index===null?'Agregar ':'Editar ')+modules.find(m=>m[0]===current)[1].toLowerCase();document.getElementById('formBody').innerHTML=`<form id="dataForm" onsubmit="submitForm(event)">${fieldsFor(current,x)}<div class="actions"><button class="primary" type="submit">Guardar registro</button><button type="button" class="secondary" onclick="closeForm()">Cancelar</button></div></form>`;document.getElementById('modal').classList.remove('hidden')}
-function closeForm(){document.getElementById('modal').classList.add('hidden')}
-function submitForm(e){e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(editing===null)db.items[current].unshift(data);else db.items[current][editing]=data;save();closeForm();render()}
-function removeItem(i){if(confirm('¿Eliminar este registro? Esta acción no se puede deshacer.')){db.items[current].splice(i,1);save();render()}}
-function settings(el){el.innerHTML=`<h2>Configuración</h2><p class="sub">Preferencias y respaldo de tu información</p><div class="panel"><h3>Comisión de referencia</h3><p class="muted">Puedes guardar aquí tu porcentaje habitual como referencia. El CRM no calcula comisiones automáticamente.</p><form onsubmit="saveConfig(event)"><div><label>Porcentaje de comisión (%)</label><input name="commissionRate" type="number" min="0" max="100" step="0.1" value="${esc(db.config.commissionRate)}" placeholder="Ej. 35"></div><button class="primary">Guardar configuración</button></form></div>
- <div class="panel"><h3>Respaldo de datos</h3><p class="muted">Descarga una copia de tus registros o restaura un respaldo anterior.</p><div class="actions"><button class="primary" onclick="backup()">Descargar respaldo</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restaurar respaldo</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restore(event)"></div></div>
- <div class="panel"><h3>Privacidad y almacenamiento</h3><p class="muted">Los datos se guardan localmente en el navegador de este dispositivo. Si borras los datos del sitio, cambias de navegador o dispositivo, o reinstalas el navegador, podrías perderlos. Descarga respaldos periódicamente.</p><button class="danger" onclick="clearAll()">Borrar todos los datos</button></div>`;
+
+let db=loadDB();
+let current="inicio";
+let editing=null;
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(db));
 }
-function saveConfig(e){e.preventDefault();db.config.commissionRate=new FormData(e.target).get('commissionRate');save();alert('Configuración guardada.');render()}
-function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo-mi-crm-royal-prestige.json';a.click();URL.revokeObjectURL(a.href)}
-function restore(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.items)throw Error();db=x;save();alert('Respaldo restaurado.');render()}catch(err){alert('El archivo no parece ser un respaldo válido.')}};r.readAsText(file)}
-function clearAll(){if(confirm('¿Seguro que deseas borrar todos los datos del CRM?')){db=blank();save();render()}}
+
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;'
+,"'":"&#39;"
+}[c]));
+}
+
+function money(v){
+return Number(v||0).toLocaleString("es-MX",{
+style:"currency",currency:"MXN"
+});
+}
+
+function dateNow(){
+return new Date().toISOString().slice(0,10);
+}
+
+function addMonths(date,n){
+let d=new Date(date+"T12:00:00");
+let day=d.getDate();
+d.setDate(1);
+d.setMonth(d.getMonth()+n);
+let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+d.setDate(Math.min(day,last));
+return d.toISOString().slice(0,10);
+}
+
+function monthName(date){
+return new Date(date+"T12:00:00").toLocaleDateString("es-MX",{
+month:"long",year:"numeric"
+});
+}
+
+function nav(){
+document.getElementById("nav").innerHTML=
+modules.map(m=>`<button class="${current===m[0]?'active':''}"
+onclick="go('${m[0]}')">${m[1]}</button>`).join("");
+}
+
+function go(id){
+current=id;
+nav();
 render();
+}
+
+function render(){
+nav();
+let el=document.getElementById("app");
+
+if(current==="inicio")return dashboard(el);
+if(current==="seguimiento")return showFollowups(el);
+if(current==="configuracion")return settings(el);
+
+let names={
+prospectos:"Prospectos",contactos:"Contactos",
+citas:"Citas",experiencias:"Experiencias",
+clientes:"Clientes",ventas:"Ventas",
+comisiones:"Comisiones",referidos:"Referidos",
+regalos:"Regalos"
+};
+
+el.innerHTML=`
+<h2>${names[current]}</h2>
+<button class="primary" onclick="openForm()">＋ Agregar</button>
+<div id="records" style="margin-top:15px"></div>`;
+listRecords();
+}
+
+function dashboard(el){
+let total=db.items.ventas.reduce((a,x)=>a+Number(x.total||0),0);
+let pending=db.items.comisiones.filter(x=>x.status!=="Cobrada")
+.reduce((a,x)=>a+Number(x.amount||0),0);
+
+el.innerHTML=`
+<h2>Panel principal</h2>
+<div class="grid">
+${metric("Prospectos",db.items.prospectos.length)}
+${metric("Citas",db.items.citas.length)}
+${metric("Clientes",db.items.clientes.length)}
+${metric("Ventas",db.items.ventas.length)}
+${metric("Importe vendido",money(total))}
+${metric("Comisiones pendientes",money(pending))}
+</div>
+<div class="panel">
+<h3>Seguimiento semestral</h3>
+<p>Clientes que cumplen seis meses desde su compra durante este mes.</p>
+<button class="primary" onclick="go('seguimiento')">
+Ver seguimientos
+</button>
+</div>
+<div class="panel">
+<h3>Accesos rápidos</h3>
+<div class="actions">
+<button class="secondary" onclick="go('prospectos')">Prospectos</button>
+<button class="secondary" onclick="go('citas')">Citas</button>
+<button class="secondary" onclick="go('ventas')">Registrar venta</button>
+</div>
+</div>`;
+}
+
+function metric(name,value){
+return `<div class="metric"><small>${name}</small><strong>${value}</strong></div>`;
+}
+
+function followupClients(){
+let now=new Date();
+let month=now.getMonth();
+let year=now.getFullYear();
+
+return db.items.ventas.filter(v=>{
+if(!v.date)return false;
+let due=addMonths(v.date,6);
+let d=new Date(due+"T12:00:00");
+return d.getMonth()===month&&d.getFullYear()===year
+&&!v.followupDone;
+});
+}
+
+function showFollowups(el){
+let list=followupClients();
+
+el.innerHTML=`
+<h2>Seguimiento de clientes</h2>
+<p>Clientes que compraron hace seis meses y corresponden a este mes.</p>
+<div class="panel">
+<h3>Seguimientos de ${monthName(dateNow())}</h3>
+<strong>${list.length} clientes pendientes</strong>
+</div>
+<div id="followList"></div>`;
+
+let box=document.getElementById("followList");
+
+if(!list.length){
+box.innerHTML='<div class="empty">No tienes clientes pendientes este mes.</div>';
+return;
+}
+
+box.innerHTML=list.map(v=>{
+let index=db.items.ventas.indexOf(v);
+return `
+<div class="record">
+<div>
+<strong>${esc(v.name)}</strong>
+<small>Compra: ${esc(v.date)}</small>
+<small>${esc(v.products||"Sin productos registrados")}</small>
+<small>${money(v.total)}</small>
+</div>
+<div>
+<button class="primary" onclick="completeFollowup(${index})">
+Registrar visita
+</button>
+</div>
+</div>`;
+}).join("");
+}
+
+function completeFollowup(index){
+let v=db.items.ventas[index];
+let note=prompt("Describe el resultado de la llamada o visita:");
+if(note===null)return;
+
+db.items.seguimiento.unshift({
+name:v.name,
+date:dateNow(),
+notes:note,
+saleDate:v.date
+});
+
+v.followupDone=true;
+save();
+render();
+alert("Seguimiento registrado correctamente.");
+}
+
+function listRecords(){
+let arr=db.items[current];
+let box=document.getElementById("records");
+
+if(!arr.length){
+box.innerHTML='<div class="empty">Todavía no hay registros.</div>';
+return;
+}
+
+box.innerHTML=arr.map((x,i)=>`
+<div class="record">
+<div>
+<strong>${esc(x.name||x.title||"Registro")}</strong>
+<small>${esc(x.date||"")} ${esc(x.status||"")}</small>
+<small>${esc(x.notes||"")}</small>
+</div>
+<div>
+<button class="secondary" onclick="openForm(${i})">Editar</button>
+<button class="danger" onclick="removeItem(${i})">Eliminar</button>
+</div>
+</div>`).join("");
+}
+
+function field(name,label,type="text",value=""){
+return `<div><label>${label}</label>
+<input name="${name}" type="${type}" value="${esc(value)}"></div>`;
+}
+
+function selectField(name,label,options,value=""){
+return `<div><label>${label}</label><select name="${name}">
+${options.map(o=>`<option value="${o}" ${value===o?"selected":""}>${o}</option>`).join("")}
+</select></div>`;
+}
+
+function notesField(x){
+return `<div><label>Observaciones</label>
+<textarea name="notes">${esc(x.notes||"")}</textarea></div>`;
+}
+
+function fieldsFor(k,x={}){
+let f="";
+
+if(["prospectos","contactos","clientes","referidos"].includes(k)){
+f+=field("name","Nombre completo","text",x.name);
+f+=field("phone","Teléfono","tel",x.phone);
+f+=field("date","Fecha","date",x.date);
+}
+
+if(k==="prospectos")
+f+=selectField("status","Estatus",["Nuevo","Contactado","Cita agendada","No interesado"],x.status||"Nuevo");
+
+if(k==="contactos")
+f+=selectField("status","Resultado",["Contestó","No contestó","Recibirá visita","Cita agendada"],x.status||"Contestó");
+
+if(k==="clientes")
+f+=selectField("status","Estatus",["Activo","Seguimiento","Mantenimiento"],x.status||"Activo");
+
+if(k==="referidos")
+f+=field("source","Referido por","text",x.source);
+
+if(k==="citas"){
+f+=field("name","Nombre del cliente","text",x.name);
+f+=field("date","Fecha de cita","date",x.date);
+f+=field("time","Hora","time",x.time);
+f+=field("phone","Teléfono","tel",x.phone);
+f+=field("address","Dirección","text",x.address);
+f+=selectField("status","Estatus",["Agendada","Confirmada","Realizada","Cancelada"],x.status||"Agendada");
+}
+
+if(k==="experiencias"){
+f+=field("name","Cliente","text",x.name);
+f+=field("date","Fecha","date",x.date);
+f+=field("product","Producto presentado","text",x.product);
+f+=selectField("status","Resultado",["Interesado","Seguimiento","Venta","Sin interés"],x.status||"Interesado");
+}
+
+if(k==="ventas"){
+f+=field("name","Nombre del cliente","text",x.name);
+f+=field("date","Fecha de compra","date",x.date||dateNow());
+f+=field("products","Productos adquiridos","text",x.products);
+f+=field("total","Importe total","number",x.total);
+f+=`<hr><h3>Formas de pago</h3>`;
+f+=field("cash","Efectivo","number",x.cash);
+f+=field("card","Tarjeta","number",x.card);
+f+=field("transfer","Transferencia","number",x.transfer);
+f+=field("msi","Meses sin intereses","number",x.msi);
+f+=field("interest","Meses con intereses","number",x.interest);
+f+=field("months","Número de meses","number",x.months);
+}
+
+if(k==="comisiones"){
+f+=field("name","Cliente o venta","text",x.name);
+f+=field("date","Fecha","date",x.date);
+f+=field("amount","Comisión registrada","number",x.amount);
+f+=field("paid","Importe cobrado","number",x.paid);
+f+=selectField("status","Estado",["Pendiente","Parcialmente cobrada","Cobrada"],x.status||"Pendiente");
+}
+
+if(k==="regalos"){
+f+=field("name","Cliente","text",x.name);
+f+=field("date","Fecha","date",x.date);
+f+=field("gift","Regalo entregado","text",x.gift);
+f+=field("value","Valor","number",x.value);
+f+=selectField("status","Estado",["Pendiente","Entregado"],x.status||"Pendiente");
+}
+
+return f+notesField(x);
+}
+
+function openForm(index=null){
+editing=index;
+let x=index===null?{}:db.items[current][index];
+
+document.getElementById("formTitle").textContent=
+index===null?"Nuevo registro":"Editar registro";
+
+document.getElementById("formBody").innerHTML=`
+<form onsubmit="submitForm(event)">
+${fieldsFor(current,x)}
+<div class="actions">
+<button class="primary" type="submit">Guardar</button>
+<button class="secondary" type="button" onclick="closeForm()">Cancelar</button>
+</div>
+</form>`;
+
+document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeForm(){
+document.getElementById("modal").classList.add("hidden");
+}
+
+function submitForm(e){
+e.preventDefault();
+let data=Object.fromEntries(new FormData(e.target).entries());
+
+if(editing===null){
+db.items[current].unshift(data);
+}else{
+db.items[current][editing]=data;
+}
+
+save();
+closeForm();
+render();
+}
+
+function removeItem(i){
+if(confirm("¿Eliminar este registro?")){
+db.items[current].splice(i,1);
+save();
+render();
+}
+}
+
+function settings(el){
+el.innerHTML=`
+<h2>Configuración</h2>
+<div class="panel">
+<h3>Porcentaje de comisión</h3>
+<form onsubmit="saveConfig(event)">
+${field("commissionRate","Porcentaje (%)","number",db.config.commissionRate)}
+<button class="primary">Guardar</button>
+</form>
+</div>
+<div class="panel">
+<h3>Respaldo</h3>
+<button class="primary" onclick="backup()">Descargar respaldo</button>
+<button class="secondary" onclick="document.getElementById('restore').click()">Restaurar respaldo</button>
+<input id="restore" type="file" accept=".json" class="hidden" onchange="restore(event)">
+</div>`;
+}
+
+function saveConfig(e){
+e.preventDefault();
+db.config.commissionRate=new FormData(e.target).get("commissionRate");
+save();
+alert("Configuración guardada.");
+}
+
+function backup(){
+let blob=new Blob([JSON.stringify(db)],{type:"application/json"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="respaldo-crm-royal-prestige.json";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+function restore(e){
+let file=e.target.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let d=JSON.parse(reader.result);
+if(!d.items)throw Error();
+db=d;
+save();
+alert("Respaldo restaurado.");
+render();
+}catch(err){alert("Archivo de respaldo inválido.")}
+};
+reader.readAsText(file);
+}
+
+// Aviso al abrir la aplicación
+function checkNotifications(){
+let list=followupClients();
+if(list.length){
+setTimeout(()=>{
+alert("📅 Tienes "+list.length+
+" clientes pendientes de seguimiento este mes. Entra a la sección Seguimiento para consultarlos.");
+},500);
+}
+}
+
+render();
+checkNotifications();
 </script>
 </body>
 </html>
